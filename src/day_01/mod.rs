@@ -1,6 +1,4 @@
-use std::collections::HashMap;
-
-use crate::utils;
+use crate::utils::{self, get_frequencies};
 
 const INPUT: &str = include_str!("../../inputs/day_01.txt");
 
@@ -55,10 +53,7 @@ pub fn part1() -> String {
     match utils::parse_usize_lines(INPUT) {
         Ok(lines) => {
             // map containing a value and its number of occurrences
-            let mut frequency_map: HashMap<usize, usize> = HashMap::new();
-            for line in lines {
-                *frequency_map.entry(line).or_default() += 1;
-            }
+            let frequency_map = get_frequencies(lines);
 
             let mut maxes = [(ValAndOccurrences::default_small()); 3];
             let frequencies: Vec<ValAndOccurrences> = frequency_map
@@ -88,10 +83,7 @@ pub fn part2() -> String {
     match utils::parse_usize_lines(INPUT) {
         Ok(lines) => {
             // map containing a value and its number of occurrences
-            let mut frequency_map: HashMap<usize, usize> = HashMap::new();
-            for line in lines {
-                *frequency_map.entry(line).or_default() += 1;
-            }
+            let frequency_map = get_frequencies(lines);
 
             let mut mins = [(ValAndOccurrences::default_big()); 3];
             let frequencies: Vec<ValAndOccurrences> = frequency_map

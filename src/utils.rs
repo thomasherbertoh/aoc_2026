@@ -1,4 +1,4 @@
-use std::num::ParseIntError;
+use std::{collections::HashMap, hash::Hash, num::ParseIntError};
 
 #[macro_export]
 macro_rules! timeit {
@@ -24,4 +24,18 @@ pub fn parse_usize_lines(input: &str) -> Result<Vec<usize>, ParseIntError> {
         .filter(|line| !line.is_empty())
         .map(|line| line.parse())
         .collect()
+}
+
+pub fn get_frequencies<T, I>(iter: I) -> HashMap<T, usize>
+where
+    T: Eq + Hash,
+    I: IntoIterator<Item = T>,
+{
+    let mut out = HashMap::new();
+
+    for val in iter {
+        *out.entry(val).or_default() += 1;
+    }
+
+    out
 }
