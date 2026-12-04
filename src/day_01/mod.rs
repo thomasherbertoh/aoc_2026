@@ -1,6 +1,11 @@
-use crate::utils::{self, get_frequencies};
+use crate::{
+    Day,
+    utils::{self, get_frequencies},
+};
 
 const INPUT: &str = include_str!("../../inputs/day_01.txt");
+
+pub struct Day01;
 
 #[derive(Clone, Copy, Debug, Default)]
 struct ValAndOccurrences {
@@ -48,62 +53,68 @@ fn get_ind_of_most_frequent(mins: &[ValAndOccurrences]) -> usize {
     ind
 }
 
-pub fn part1() -> String {
-    let lines = utils::read_lines(INPUT);
-    match utils::parse_usize_lines(INPUT) {
-        Ok(lines) => {
-            // map containing a value and its number of occurrences
-            let frequency_map = get_frequencies(lines);
-
-            let mut maxes = [(ValAndOccurrences::default_small()); 3];
-            let frequencies: Vec<ValAndOccurrences> = frequency_map
-                .iter()
-                .map(|entry| ValAndOccurrences {
-                    value: *entry.0,
-                    occurrences: *entry.1,
-                })
-                .collect();
-
-            for frequency in frequencies {
-                let ind = get_ind_of_least_frequent(&maxes);
-                if frequency.occurrences > maxes[ind].occurrences {
-                    maxes[ind] = frequency;
-                }
-            }
-
-            return maxes.iter().fold(1, |acc, x| acc * x.value).to_string();
-        }
-        Err(err) => println!("Error while parsing input: {err}"),
+impl Day for Day01 {
+    fn name(&self) -> &'static str {
+        "Day 01"
     }
-    lines.len().to_string()
-}
 
-pub fn part2() -> String {
-    let lines = utils::read_lines(INPUT);
-    match utils::parse_usize_lines(INPUT) {
-        Ok(lines) => {
-            // map containing a value and its number of occurrences
-            let frequency_map = get_frequencies(lines);
+    fn part1(&self) -> String {
+        let lines = utils::read_lines(INPUT);
+        match utils::parse_usize_lines(INPUT) {
+            Ok(lines) => {
+                // map containing a value and its number of occurrences
+                let frequency_map = get_frequencies(lines);
 
-            let mut mins = [(ValAndOccurrences::default_big()); 3];
-            let frequencies: Vec<ValAndOccurrences> = frequency_map
-                .iter()
-                .map(|entry| ValAndOccurrences {
-                    value: *entry.0,
-                    occurrences: *entry.1,
-                })
-                .collect();
+                let mut maxes = [(ValAndOccurrences::default_small()); 3];
+                let frequencies: Vec<ValAndOccurrences> = frequency_map
+                    .iter()
+                    .map(|entry| ValAndOccurrences {
+                        value: *entry.0,
+                        occurrences: *entry.1,
+                    })
+                    .collect();
 
-            for frequency in frequencies {
-                let ind = get_ind_of_most_frequent(&mins);
-                if frequency.occurrences < mins[ind].occurrences {
-                    mins[ind] = frequency;
+                for frequency in frequencies {
+                    let ind = get_ind_of_least_frequent(&maxes);
+                    if frequency.occurrences > maxes[ind].occurrences {
+                        maxes[ind] = frequency;
+                    }
                 }
-            }
 
-            return mins.iter().fold(1, |acc, x| acc * x.value).to_string();
+                return maxes.iter().fold(1, |acc, x| acc * x.value).to_string();
+            }
+            Err(err) => println!("Error while parsing input: {err}"),
         }
-        Err(err) => println!("Error while parsing input: {err}"),
+        lines.len().to_string()
     }
-    lines.len().to_string()
+
+    fn part2(&self) -> String {
+        let lines = utils::read_lines(INPUT);
+        match utils::parse_usize_lines(INPUT) {
+            Ok(lines) => {
+                // map containing a value and its number of occurrences
+                let frequency_map = get_frequencies(lines);
+
+                let mut mins = [(ValAndOccurrences::default_big()); 3];
+                let frequencies: Vec<ValAndOccurrences> = frequency_map
+                    .iter()
+                    .map(|entry| ValAndOccurrences {
+                        value: *entry.0,
+                        occurrences: *entry.1,
+                    })
+                    .collect();
+
+                for frequency in frequencies {
+                    let ind = get_ind_of_most_frequent(&mins);
+                    if frequency.occurrences < mins[ind].occurrences {
+                        mins[ind] = frequency;
+                    }
+                }
+
+                return mins.iter().fold(1, |acc, x| acc * x.value).to_string();
+            }
+            Err(err) => println!("Error while parsing input: {err}"),
+        }
+        lines.len().to_string()
+    }
 }
