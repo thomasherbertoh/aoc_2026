@@ -17,6 +17,21 @@ pub fn read_lines(input: &str) -> Vec<&str> {
         .collect()
 }
 
+pub fn parse_bool_grid<Pred>(input: &str, mut pred: Pred) -> Vec<Vec<bool>>
+where
+    Pred: FnMut(char) -> Option<bool>,
+{
+    input
+        .lines()
+        .map(|line| line.chars())
+        .map(|chars| {
+            chars
+                .map(|c| if let Some(b) = pred(c) { b } else { false })
+                .collect::<Vec<bool>>()
+        })
+        .collect::<Vec<Vec<bool>>>()
+}
+
 pub fn parse_usize_lines(input: &str) -> Result<Vec<usize>, ParseIntError> {
     input
         .lines()
