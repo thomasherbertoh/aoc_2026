@@ -11,12 +11,12 @@ const NO_TREE: char = '.';
 const TREE: char = '#';
 
 /// `true` if ok, `false` if no
-fn bounds_check(x: usize, y: usize, grid: &Vec<Vec<bool>>) -> bool {
+fn bounds_check(x: usize, y: usize, grid: &[Vec<bool>]) -> bool {
     x < grid.len() && y < grid[x].len()
 }
 
 /// `true` if square, `false` if no
-fn check_square_of_side_n_at_x_y(n: usize, x: usize, y: usize, grid: &Vec<Vec<bool>>) -> bool {
+fn check_square_of_side_n_at_x_y(n: usize, x: usize, y: usize, grid: &[Vec<bool>]) -> bool {
     bounds_check(x, y, grid)
         && grid[x][y]
         && bounds_check(x + n, y, grid)
@@ -53,15 +53,14 @@ pub fn find_rotated_squares(grid: &[Vec<bool>]) -> Vec<[Point; 4]> {
 
     for i in 0..points.len() {
         let (x1, y1) = points[i];
-        for j in (i + 1)..points.len() {
-            let (x2, y2) = points[j];
+        for (x2, y2) in points.iter().skip(i + 1) {
             let dx = x2 - x1;
             let dy = y2 - y1;
 
             // Both 90-degree perpendicular orientations for side (x1, y1) -> (x2, y2)
             let orientations = [
-                [(x1, y1), (x2, y2), (x2 - dy, y2 + dx), (x1 - dy, y1 + dx)],
-                [(x1, y1), (x2, y2), (x2 + dy, y2 - dx), (x1 + dy, y1 - dx)],
+                [(x1, y1), (*x2, *y2), (x2 - dy, y2 + dx), (x1 - dy, y1 + dx)],
+                [(x1, y1), (*x2, *y2), (x2 + dy, y2 - dx), (x1 + dy, y1 - dx)],
             ];
 
             for mut corners in orientations {

@@ -26,7 +26,7 @@ where
         .map(|line| line.chars())
         .map(|chars| {
             chars
-                .map(|c| if let Some(b) = pred(c) { b } else { false })
+                .map(|c| pred(c).unwrap_or_default())
                 .collect::<Vec<bool>>()
         })
         .collect::<Vec<Vec<bool>>>()
