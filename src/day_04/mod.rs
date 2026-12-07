@@ -6,7 +6,7 @@ pub struct Day04;
 
 impl Day for Day04 {
     fn name(&self) -> &'static str {
-        "Day 4"
+        "Day 04"
     }
 
     fn part1(&self) -> String {
